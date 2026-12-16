@@ -73,6 +73,9 @@
     .year-tab { padding: 8px 22px; border: none; background: none; font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); cursor: pointer; transition: all 0.2s; border-right: 1px solid var(--border); }
     .year-tab:last-child { border-right: none; }
     .year-tab.active, .year-tab:hover { background: var(--ink); color: white; }
+    .robotics-header { margin-bottom: 0; }
+    .season-panel { display: none; }
+    .season-panel.active { display: block; }
     .artwork-year-panel { display: none; }
     .artwork-year-panel.active { display: block; }
     .artwork-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
@@ -110,6 +113,7 @@
     /* ROBOTICS */
     .robotics-intro-text { font-size: 1.1rem; color: var(--ink-light); max-width: 680px; line-height: 1.8; font-weight: 300; margin-top: 2.5rem; margin-bottom: 4rem; }
     .stats-row { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--border); margin-bottom: 4rem; }
+    .stats-row-5 { grid-template-columns: repeat(5,1fr); }
     .stat-item { padding: 2rem 1.5rem; border-right: 1px solid var(--border); text-align: center; }
     .stat-item:last-child { border-right: none; }
     .stat-number { font-family: var(--serif); font-size: 3rem; font-weight: 500; line-height: 1; margin-bottom: 0.5rem; }
@@ -148,6 +152,9 @@
       .stats-row { grid-template-columns: repeat(2,1fr); }
       .stat-item:nth-child(2) { border-right: none; }
       .stat-item:nth-child(3) { border-right: 1px solid var(--border); }
+      .stats-row-5 { grid-template-columns: repeat(2,1fr); }
+      .stats-row-5 .stat-item:nth-child(4) { border-right: none; }
+      .stats-row-5 .stat-item:nth-child(5) { grid-column: 1 / -1; }
       .lightbox-inner { grid-template-columns: 1fr; }
       .lightbox-side { border-left: none; border-top: 1px solid var(--border); }
       .footer-wrap { flex-direction: column; gap: 0.4rem; text-align: center; padding: 2rem 1.5rem; }
@@ -228,10 +235,15 @@
         <div class="artwork-overlay"><div class="overlay-title">Happy Mother's Day</div></div>
         <div class="artwork-info"><div class="artwork-title">Happy Mother's Day</div><div class="artwork-meta">Colored Pencil · May 2026</div><p class="artwork-desc">A portrait of Peach, my golden retriever puppy, holding a long stem of colorful flowers in her mouth — daisies, blue wildflowers, and purple blooms — surrounded by more flowers and a blue butterfly. I drew this as a Mother's Day gift, with little pink hearts floating around her and her name signed at the bottom alongside 妈妈 (Mom) and 2026.</p></div>
       </div>
-      <div class="artwork-card" onclick="openLightbox('images/jellyfish.jpg','The Glowing Jellyfish Feast',[])">
+      <div class="artwork-card" onclick="openLightbox('images/jellyfish.jpg','The Glowing Jellyfish Feast',['Marine Art Contest 2026 — Honorable Mention'])">
         <img class="artwork-thumb" src="images/jellyfish.jpg" alt="The Glowing Jellyfish Feast" loading="lazy"/>
-        <div class="artwork-overlay"><div class="overlay-title">The Glowing Jellyfish Feast</div></div>
-        <div class="artwork-info"><div class="artwork-title">The Glowing Jellyfish Feast</div><div class="artwork-meta">Colored Pencil · Apr. 2026</div><p class="artwork-desc">A massive, glowing jellyfish drifts through the deep ocean, its translucent bell shimmering in blue and pink while golden tentacles trail like ribbons in the current. Tiny jellyfish float in the background alongside colorful coral and sea creatures on the ocean floor. I wanted to capture how mysterious and magical the deep sea feels — like a whole glowing world hidden beneath the waves.</p></div>
+        <div class="artwork-overlay">
+          <div class="overlay-title">The Glowing Jellyfish Feast</div>
+          <div class="overlay-badge">Marine Art Contest 2026 — Honorable Mention</div>
+        </div>
+        <div class="artwork-info"><div class="artwork-title">The Glowing Jellyfish Feast</div><div class="artwork-meta">Colored Pencil · 2026</div><p class="artwork-desc">A massive, glowing jellyfish drifts through the deep ocean, its translucent bell shimmering in blue and pink while golden tentacles trail like ribbons in the current. Tiny jellyfish float in the background alongside colorful coral and sea creatures on the ocean floor. I wanted to capture how mysterious and magical the deep sea feels — like a whole glowing world hidden beneath the waves.</p>
+          <span class="artwork-award-item">Marine Art Contest 2026 — Honorable Mention</span>
+        </div>
       </div>
       <div class="artwork-card" onclick="openLightbox('images/birthday_cake.jpg','My Birthday Cake',['Celebrating Art Contest 2026 — High Merit'])">
         <img class="artwork-thumb" src="images/birthday_cake.jpg" alt="My Birthday Cake" loading="lazy"/>
@@ -426,8 +438,66 @@
 
 <!-- ROBOTICS -->
 <div class="section" id="robotics">
-  <p class="section-label">VEX IQ · 2025–2026 Season</p>
-  <h2 class="section-title">My <em>Robotics</em> Journey</h2>
+  <div class="artwork-header robotics-header">
+    <div>
+      <p class="section-label">VEX IQ</p>
+      <h2 class="section-title">My <em>Robotics</em> Journey</h2>
+    </div>
+    <div class="year-tabs">
+      <button class="year-tab season-tab active" onclick="setSeason(this,'2026-2027')">2026–2027</button>
+      <button class="year-tab season-tab" onclick="setSeason(this,'2025-2026')">2025–2026</button>
+    </div>
+  </div>
+
+  <!-- 2026-2027 Season -->
+  <div class="season-panel active" id="season-2026-2027">
+  <p class="robotics-intro-text">My second year in robotics, and this year's challenge is Level Up. So far, my team and I have designed and built three different versions of our robot. I really enjoy designing and building robots, though I still get a little nervous when it's time to drive — but I'm getting there. It is a challenging but exciting process!</p>
+
+  <div class="stats-row stats-row-5">
+    <div class="stat-item"><div class="stat-number">3</div><div class="stat-label">Competitions</div></div>
+    <div class="stat-item"><div class="stat-number">3</div><div class="stat-label">Awards Won</div></div>
+    <div class="stat-item"><div class="stat-number">10+</div><div class="stat-label">Hours Per Week</div></div>
+    <div class="stat-item"><div class="stat-number">3</div><div class="stat-label">Robot Versions Built</div></div>
+    <div class="stat-item"><div class="stat-number">#1</div><div class="stat-label">Open Tournament Ranking</div></div>
+  </div>
+
+  <table class="competitions-table">
+    <thead>
+      <tr>
+        <th>Competition</th>
+        <th>Ranking</th>
+        <th>Awards</th>
+        <th>Match Video</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="comp-name-cell">RECF/VEX IQ Robotics Competition Open Tournament</td>
+        <td class="comp-rank-cell">1</td>
+        <td class="comp-awards-cell">
+          <span class="comp-award-pill">Champion Award</span>
+          <span class="comp-award-pill">Tournament 2nd Place</span>
+        </td>
+        <td class="comp-video-cell"><a href="https://youtu.be/WdRxcrh1aGI" target="_blank" class="watch-btn">▶ Watch</a></td>
+      </tr>
+      <tr>
+        <td class="comp-name-cell">Bixby’s FrostByte Frenzy Signature Event (Tulsa, Oklahoma)</td>
+        <td class="comp-rank-cell">26 / 40 · Skills 51 / 82</td>
+        <td></td>
+        <td class="comp-video-cell"><a href="https://youtu.be/_X0Ylr9mSFQ" target="_blank" class="watch-btn">▶ Watch</a></td>
+      </tr>
+      <tr>
+        <td class="comp-name-cell">RobotFun VEX IQ Level-Up New England December Qualifier</td>
+        <td class="comp-rank-cell">13 / 22 · Skills 6 / 19</td>
+        <td class="comp-awards-cell"><span class="comp-award-pill">Judge’s Award</span></td>
+        <td class="comp-video-cell"></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- 2025-2026 Season -->
+  <div class="season-panel" id="season-2025-2026">
   <p class="robotics-intro-text">My first year in robotics, and it has been an incredible experience. My team and I learned to design and build a robot, write code, drive in competition, and document our progress in an engineering notebook — all while practicing more than 20 hours each week.</p>
 
   <div class="stats-row">
@@ -513,6 +583,7 @@
       </tr>
     </tbody>
   </table>
+  </div>
 </div>
 
 <hr class="divider"/>
@@ -542,7 +613,7 @@
 <div class="footer-wrap">
   <span class="footer-name">Jackie's Magical World</span>
   <span class="footer-note">Art &amp; Robotics · New Hampshire</span>
-  <span class="footer-note">Version 1.0 · Last updated Sep. 21, 2026</span>
+  <span class="footer-note">Version 1.0 · Last updated December 2026</span>
 </div>
 
 <script>
@@ -551,6 +622,13 @@
     document.querySelectorAll('.artwork-year-panel').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('panel-' + year).classList.add('active');
+  }
+
+  function setSeason(btn, season) {
+    document.querySelectorAll('.season-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.season-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('season-' + season).classList.add('active');
   }
 
   function openLightbox(src, title, awards) {
